@@ -991,6 +991,7 @@
      Motion One 没加载成功时(CDN 断 + 本地丢),所有 [data-anim] 会兜底显示。
   */
   /* ?bare=1 导出模式：隐藏导航与提示，强制显示所有元素（截图/打印用，规避动效未完成） */
+  body.bare #deck{transition:none!important}   /* 导出截图：立刻到位，避免拍到翻页中段的两页并排 */
   body.bare #nav, body.bare #hint{display:none!important}
   body.bare [data-anim]{opacity:1!important;transform:none!important}
   body.bare .slide,body.bare .frame{opacity:1!important}
@@ -2348,6 +2349,11 @@ addEventListener('mouseup',e=>{
 
 /* ?slide=N 直达（1-based），与 Swiss 模板行为一致 */
 if(new URLSearchParams(location.search).get('bare')==='1') document.body.classList.add('bare');
+if(new URLSearchParams(location.search).get('notext')==='1'){
+  var st=document.createElement('style');
+  st.textContent='*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}img{visibility:hidden!important}';
+  document.head.appendChild(st);
+}
 const initialSlideParam = new URLSearchParams(location.search).get('slide');
 const initialSlide = initialSlideParam ? Number(initialSlideParam) - 1 : 0;
 go(Number.isFinite(initialSlide) ? initialSlide : 0);
